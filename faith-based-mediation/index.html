@@ -514,6 +514,21 @@
       aspect-ratio: 4 / 3;
     }
 
+    .lls-card-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lls-split-photo--left {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
     /* Cards & Lists */
     .lls-grid-2 {
       display: grid;
@@ -776,7 +791,8 @@
       }
 
       .lls-bio-grid,
-      .lls-split-photo {
+      .lls-split-photo,
+      .lls-split-photo--left {
         grid-template-columns: 1fr;
       }
 
@@ -1050,26 +1066,32 @@
         </p>
         <div class="lls-grid-2">
           <div class="lls-card">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="Peaceful divorce mediation agreement" class="lls-card-img" />
             <h3>Divorce</h3>
             <p>Divorce, whether contested or uncontested. Background on the Texas divorce process is at <a href="https://llslaw.com/family-law/divorce/">Texas Divorce</a>.</p>
           </div>
           <div class="lls-card">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=80" alt="Parent and child walking together" class="lls-card-img" />
             <h3>Child Custody Mediation</h3>
             <p>Child custody mediation, including conservatorship and possession schedules. More on custody is at <a href="https://llslaw.com/family-law/child-custody/">Child Custody</a>.</p>
           </div>
           <div class="lls-card">
+            <img src="/assets/card-support.jpg" alt="Parent reviewing family budget and child support" class="lls-card-img" />
             <h3>Child Support</h3>
             <p>Child support, including the amount and how children's expenses are shared. More is at <a href="https://llslaw.com/family-law/child-support/">Child Support</a>.</p>
           </div>
           <div class="lls-card">
+            <img src="/assets/card-property.jpg" alt="House keys and property documents" class="lls-card-img" />
             <h3>Property &amp; Debt Division</h3>
             <p>Property and debt division under Texas community property rules.</p>
           </div>
           <div class="lls-card">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" alt="Family schedule and calendar modifications" class="lls-card-img" />
             <h3>Modifications of Existing Orders</h3>
             <p>Modifications of existing orders when children grow, jobs change, or someone relocates.</p>
           </div>
           <div class="lls-card">
+            <img src="/assets/card-coparenting.jpg" alt="Parents talking calmly at a park" class="lls-card-img" />
             <h3>Co-Parenting Disputes</h3>
             <p>Co-parenting disputes, through co-parenting mediation that helps parents rebuild communication grounded in respect and forgiveness and solve recurring conflicts. You can also ask Barrett about coaching after the agreement.</p>
           </div>
@@ -1096,19 +1118,24 @@
 
     <!-- 7. IS MEDIATION REQUIRED & IS IT BINDING? -->
     <section class="lls-section lls-section--cream">
-      <div class="lls-container">
-        <h2>Is Mediation Required for Divorce in Texas, and Is the Agreement Binding?</h2>
-        <p>
-          In most cases, yes to both. Texas courts can order mediation in divorce and custody cases, and most require it before a contested trial. A Mediated Settlement Agreement reached with Barrett that meets Texas Family Code requirements is binding and becomes a final, enforceable court order. Your values shape the process, and Texas law makes the agreement binding.
-        </p>
-        <div class="lls-grid-2">
-          <div class="lls-card">
-            <h3>Is mediation required for divorce in Texas?</h3>
-            <p>Under Texas Family Code section 6.602, a court can refer a divorce to mediation, and most Texas courts require mediation before a contested case goes to trial.</p>
-          </div>
-          <div class="lls-card">
-            <h3>Is a mediated settlement agreement legally binding?</h3>
-            <p>Yes. An MSA that meets the requirements of Texas Family Code section 6.602 for divorce, or section 153.0071 for custody matters, is binding, and the court enters an order based on it.</p>
+      <div class="lls-container lls-split-photo--left">
+        <div>
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="Texas Family Code and binding Mediated Settlement Agreement" class="lls-feature-img" />
+        </div>
+        <div>
+          <h2>Is Mediation Required for Divorce in Texas, and Is the Agreement Binding?</h2>
+          <p>
+            In most cases, yes to both. Texas courts can order mediation in divorce and custody cases, and most require it before a contested trial. A Mediated Settlement Agreement reached with Barrett that meets Texas Family Code requirements is binding and becomes a final, enforceable court order. Your values shape the process, and Texas law makes the agreement binding.
+          </p>
+          <div class="lls-grid-2">
+            <div class="lls-card">
+              <h3>Is mediation required for divorce in Texas?</h3>
+              <p>Under Texas Family Code section 6.602, a court can refer a divorce to mediation, and most Texas courts require mediation before a contested case goes to trial.</p>
+            </div>
+            <div class="lls-card">
+              <h3>Is a mediated settlement agreement legally binding?</h3>
+              <p>Yes. An MSA that meets the requirements of Texas Family Code section 6.602 for divorce, or section 153.0071 for custody matters, is binding, and the court enters an order based on it.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -1142,27 +1169,32 @@
 
     <!-- 10. ONLINE MEDIATION IN TEXAS -->
     <section class="lls-section">
-      <div class="lls-container">
-        <h2>Can We Do Mediation Online Anywhere in Texas?</h2>
-        <p>
-          Yes. Barrett offers online divorce mediation and family mediation by Zoom to families anywhere in Texas, and most sessions take place that way. Families in Central Texas who prefer to meet face to face can schedule in-person sessions at the Waco office of Barrett Thomas &amp; Lighthouse Legal Services, PLLC, at 510 Austin Ave., Ste. 25623.
-        </p>
-        <p>
-          Online sessions follow the same faith-based approach as meeting in person. They suit busy parents and spouses who live apart, and they are just as confidential.
-        </p>
-        <p>
-          In-person sessions are convenient for families in Waco, Hewitt, Woodway, and Robinson, while families in Temple, Belton, and Killeen can make the short drive or meet by Zoom.
-        </p>
-        <p>
-          Barrett is also proud to support the local business community through the Greater Waco, Hewitt, Bellmead, and Lacy Lakeview chambers of commerce, the CenTex Hispanic Chamber of Commerce, and the African American Chamber.
-        </p>
-        <div class="lls-chambers" aria-label="Chamber of Commerce Memberships">
-          <span class="lls-chamber-badge">Greater Waco Chamber of Commerce</span>
-          <span class="lls-chamber-badge">Hewitt Chamber of Commerce</span>
-          <span class="lls-chamber-badge">Bellmead Chamber of Commerce</span>
-          <span class="lls-chamber-badge">Lacy Lakeview Chamber of Commerce</span>
-          <span class="lls-chamber-badge">CenTex Hispanic Chamber of Commerce</span>
-          <span class="lls-chamber-badge">African American Chamber</span>
+      <div class="lls-container lls-split-photo--left">
+        <div>
+          <img src="/assets/section-online-zoom.jpg" alt="Online family mediation via Zoom anywhere in Texas" class="lls-feature-img" />
+        </div>
+        <div>
+          <h2>Can We Do Mediation Online Anywhere in Texas?</h2>
+          <p>
+            Yes. Barrett offers online divorce mediation and family mediation by Zoom to families anywhere in Texas, and most sessions take place that way. Families in Central Texas who prefer to meet face to face can schedule in-person sessions at the Waco office of Barrett Thomas &amp; Lighthouse Legal Services, PLLC, at 510 Austin Ave., Ste. 25623.
+          </p>
+          <p>
+            Online sessions follow the same faith-based approach as meeting in person. They suit busy parents and spouses who live apart, and they are just as confidential.
+          </p>
+          <p>
+            In-person sessions are convenient for families in Waco, Hewitt, Woodway, and Robinson, while families in Temple, Belton, and Killeen can make the short drive or meet by Zoom.
+          </p>
+          <p>
+            Barrett is also proud to support the local business community through the Greater Waco, Hewitt, Bellmead, and Lacy Lakeview chambers of commerce, the CenTex Hispanic Chamber of Commerce, and the African American Chamber.
+          </p>
+          <div class="lls-chambers" aria-label="Chamber of Commerce Memberships">
+            <span class="lls-chamber-badge">Greater Waco Chamber of Commerce</span>
+            <span class="lls-chamber-badge">Hewitt Chamber of Commerce</span>
+            <span class="lls-chamber-badge">Bellmead Chamber of Commerce</span>
+            <span class="lls-chamber-badge">Lacy Lakeview Chamber of Commerce</span>
+            <span class="lls-chamber-badge">CenTex Hispanic Chamber of Commerce</span>
+            <span class="lls-chamber-badge">African American Chamber</span>
+          </div>
         </div>
       </div>
     </section>

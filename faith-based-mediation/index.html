@@ -310,13 +310,39 @@
       color: var(--lls-white);
     }
 
-    /* Hero: Red Banner with Photo */
+    /* Hero: Red Banner with Clear Right-Side Photo */
     .lls-hero {
-      background: linear-gradient(rgba(165, 22, 33, 0.88), rgba(130, 16, 25, 0.92)),
-        url("https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/law-firm-client-meeting.jpg.webp") center/cover no-repeat;
+      background: linear-gradient(135deg, #b51d29 0%, #8f141e 100%);
       color: var(--lls-white);
-      padding: 72px 0 64px;
+      padding: 64px 0;
       border-bottom: 4px solid var(--lls-charcoal);
+    }
+
+    .lls-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .lls-hero-photo {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      display: block;
+    }
+
+    .lls-hero .lls-btn-primary {
+      background-color: var(--lls-white);
+      color: var(--lls-crimson);
+    }
+
+    .lls-hero .lls-btn-primary:hover {
+      background-color: #f2f2f2;
+      color: var(--lls-crimson-dark);
     }
 
     .lls-hero h1 {
@@ -367,7 +393,7 @@
       content: "✓";
       position: absolute;
       left: 0;
-      color: var(--lls-crimson);
+      color: var(--lls-white);
       font-weight: 800;
     }
 
@@ -824,7 +850,8 @@
 
       .lls-bio-grid,
       .lls-split-photo,
-      .lls-split-photo--left {
+      .lls-split-photo--left,
+      .lls-hero-grid {
         grid-template-columns: 1fr;
       }
 
@@ -873,6 +900,11 @@
         </div>
         <div class="lls-nav-item">
           <a href="https://llslaw.com/barrett-thomas/" class="lls-nav-link">About Us <svg class="lls-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+          <div class="lls-dropdown">
+            <a href="https://llslaw.com/barrett-thomas/">Barrett Thomas</a>
+            <a href="https://llslaw.com/about-us/">Our Firm</a>
+            <a href="https://llslaw.com/testimonials/">Testimonials</a>
+          </div>
         </div>
         <div class="lls-nav-item">
           <a href="https://llslaw.com/family-law/" class="lls-nav-link active">Practice Areas <svg class="lls-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
@@ -882,10 +914,18 @@
             <a href="https://llslaw.com/family-law/divorce/">Divorce</a>
             <a href="https://llslaw.com/family-law/child-custody/">Child Custody</a>
             <a href="https://llslaw.com/family-law/child-support/">Child Support</a>
+            <a href="https://llslaw.com/wills-and-probate/">Wills and Probate</a>
+            <a href="https://llslaw.com/criminal-defense/">Criminal Defense</a>
+            <a href="https://llslaw.com/personal-injury/">Personal Injury</a>
           </div>
         </div>
         <div class="lls-nav-item">
           <a href="https://llslaw.com/locations/" class="lls-nav-link">Locations <svg class="lls-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+          <div class="lls-dropdown">
+            <a href="https://llslaw.com/abilene/">Abilene</a>
+            <a href="https://llslaw.com/temple/">Temple</a>
+            <a href="https://llslaw.com/waco/">Waco</a>
+          </div>
         </div>
         <div class="lls-nav-item">
           <a href="https://llslaw.com/contact/" class="lls-nav-link">Contact</a>
@@ -901,34 +941,39 @@
     <!-- 1. HERO -->
     <!-- PENDING CLIENT APPROVAL: Copy below is from the Page Copy Google Doc awaiting Barrett's final sign-off -->
     <section class="lls-hero">
-      <div class="lls-container">
-        <h1>Faith-Based Mediation for Divorce &amp; Family Matters in Waco and Across Texas</h1>
-        <p class="lls-hero-subhead">Solution-focused divorce and family mediation, guided by faith, so you can resolve your case without the battle.</p>
-        <span class="lls-last-updated">Last updated: January 18, 2027</span>
-        <p class="lls-hero-intro">
-          Faith-based mediation with Barrett Thomas of Lighthouse Legal Services, PLLC helps couples and co-parents settle divorce and family matters in private rather than in a courtroom. Certified Texas mediator Barrett Thomas guides the process in person or online, and the process is open to every family, regardless of their beliefs or faith background. Once you reach an agreement, it becomes a court-approved, mediated settlement agreement, or MSA, which is binding on the parties.
-        </p>
+      <div class="lls-container lls-hero-grid">
+        <div>
+          <h1>Faith-Based Mediation for Divorce &amp; Family Matters in Waco and Across Texas</h1>
+          <p class="lls-hero-subhead">Solution-focused divorce and family mediation, guided by faith, so you can resolve your case without the battle.</p>
+          <span class="lls-last-updated">Last updated: January 18, 2027</span>
+          <p class="lls-hero-intro">
+            Faith-based mediation with Barrett Thomas of Lighthouse Legal Services, PLLC helps couples and co-parents settle divorce and family matters in private rather than in a courtroom. Certified Texas mediator Barrett Thomas guides the process in person or online, and the process is open to every family, regardless of their beliefs or faith background. Once you reach an agreement, it becomes a court-approved, mediated settlement agreement, or MSA, which is binding on the parties.
+          </p>
 
-        <ul class="lls-hero-bullets">
-          <li>A certified mediator with 15+ years of family law experience.</li>
-          <li>Cost savings of thousands of dollars in most cases.</li>
-          <li>Most cases resolved in 9 to 18 weeks.</li>
-          <li>Family maintains privacy and avoids the public nature of the Courts.</li>
-          <li>Court is completely avoided in most circumstances.</li>
-          <li>Children are not brought into traumatic litigation.</li>
-        </ul>
+          <ul class="lls-hero-bullets">
+            <li>A certified mediator with 15+ years of family law experience.</li>
+            <li>Cost savings of thousands of dollars in most cases.</li>
+            <li>Most cases resolved in 9 to 18 weeks.</li>
+            <li>Family maintains privacy and avoids the public nature of the Courts.</li>
+            <li>Court is completely avoided in most circumstances.</li>
+            <li>Children are not brought into traumatic litigation.</li>
+          </ul>
 
-        <div class="lls-cta-row">
-          <a href="https://llslaw.com/contact/" class="lls-btn-primary">Schedule a Free Consultation</a>
-          <a href="tel:8662196119" class="lls-phone-link">Call (866) 219-6119</a>
+          <div class="lls-cta-row">
+            <a href="https://llslaw.com/contact/" class="lls-btn-primary">Schedule a Free Consultation</a>
+            <a href="tel:8662196119" class="lls-phone-link">Call (866) 219-6119</a>
+          </div>
+          <p class="lls-trust-line">100% Confidential • No Obligation • Response Within 48 Hours</p>
+
+          <div class="lls-badges-row" aria-label="Trust Badges">
+            <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/Award-2.jpg.webp" alt="Super Lawyers" class="lls-badge-img" />
+            <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/TX-Bar.png" alt="State Bar of Texas" class="lls-badge-img" />
+            <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2025/03/TXBF-Sustaining-Life-Fellow-Badge-300px-modified11.png.webp" alt="Texas Bar Foundation Sustaining Life Fellow" class="lls-badge-img" />
+            <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/martindale-hubbell.png" alt="Martindale-Hubbell" class="lls-badge-img" />
+          </div>
         </div>
-        <p class="lls-trust-line">100% Confidential • No Obligation • Response Within 48 Hours</p>
-
-        <div class="lls-badges-row" aria-label="Trust Badges">
-          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/Award-2.jpg.webp" alt="Super Lawyers" class="lls-badge-img" />
-          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/TX-Bar.png" alt="State Bar of Texas" class="lls-badge-img" />
-          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2025/03/TXBF-Sustaining-Life-Fellow-Badge-300px-modified11.png.webp" alt="Texas Bar Foundation Sustaining Life Fellow" class="lls-badge-img" />
-          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/martindale-hubbell.png" alt="Martindale-Hubbell" class="lls-badge-img" />
+        <div>
+          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/law-firm-client-meeting.jpg.webp" alt="Family mediation consultation at Lighthouse Legal Services" class="lls-hero-photo" />
         </div>
       </div>
     </section>

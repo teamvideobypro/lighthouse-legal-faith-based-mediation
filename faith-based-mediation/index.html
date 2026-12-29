@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/05/faviconAsset-1-vector.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://lighthouse-legal-sepia.vercel.app/_astro/Layout.DbItw7CS.css" />
 
   <!-- Schema.org: Service, Person, BreadcrumbList ONLY (No FAQPage, HowTo, or Review schema) -->
@@ -95,7 +95,8 @@
     }
 
     h1, h2, h3 {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "Mulish", system-ui, -apple-system, sans-serif;
+      font-weight: 800;
       color: var(--lls-charcoal);
       line-height: 1.25;
       margin-top: 0;
@@ -153,9 +154,9 @@
     }
 
     .lls-logo-top {
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-family: "Mulish", sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
       letter-spacing: 0.03em;
       color: var(--lls-charcoal);
     }
@@ -301,12 +302,13 @@
       color: var(--lls-white);
     }
 
-    /* Hero */
+    /* Hero: Red Banner with Photo */
     .lls-hero {
-      background: linear-gradient(135deg, var(--lls-charcoal-dark) 0%, var(--lls-charcoal) 100%);
+      background: linear-gradient(rgba(165, 22, 33, 0.88), rgba(130, 16, 25, 0.92)),
+        url("https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/law-firm-client-meeting.jpg.webp") center/cover no-repeat;
       color: var(--lls-white);
       padding: 72px 0 64px;
-      border-bottom: 4px solid var(--lls-crimson);
+      border-bottom: 4px solid var(--lls-charcoal);
     }
 
     .lls-hero h1 {
@@ -414,8 +416,9 @@
       border-left: 4px solid var(--lls-crimson);
       padding: 24px 28px;
       margin: 24px 0;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.35rem;
+      font-family: "Mulish", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
       font-style: italic;
       color: var(--lls-charcoal);
       border-radius: 0 8px 8px 0;
@@ -461,6 +464,54 @@
       font-weight: 700;
       color: var(--lls-charcoal);
       width: 18%;
+    }
+
+    /* Mobile Comparison Cards (hidden on desktop) */
+    .lls-compare-cards {
+      display: none;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .lls-compare-card {
+      background: var(--lls-white);
+      border: 1px solid var(--lls-border);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .lls-compare-card h3 {
+      font-size: 1.05rem;
+      color: var(--lls-crimson);
+      margin-bottom: 10px;
+    }
+
+    .lls-compare-row {
+      padding: 8px 0;
+      border-top: 1px solid var(--lls-border);
+      font-size: 0.92rem;
+    }
+
+    .lls-compare-row strong {
+      display: block;
+      color: var(--lls-charcoal);
+      margin-bottom: 2px;
+    }
+
+    .lls-split-photo {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .lls-feature-img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
     }
 
     /* Cards & Lists */
@@ -724,13 +775,22 @@
         display: inline-block;
       }
 
-      .lls-bio-grid {
+      .lls-bio-grid,
+      .lls-split-photo {
         grid-template-columns: 1fr;
       }
 
       .lls-bio-photo {
         position: static;
         max-width: 300px;
+      }
+
+      .lls-table-wrap {
+        display: none;
+      }
+
+      .lls-compare-cards {
+        display: grid;
       }
 
       .lls-photo-placeholder {
@@ -749,8 +809,10 @@
   <!-- HEADER -->
   <header class="lls-header">
     <div class="lls-header-inner">
-      <a href="https://lighthouse-legal-sepia.vercel.app/" class="lls-logo-lockup" aria-label="Lighthouse Legal Services, PLLC">
-        <img src="/assets/lighthouse-logo.png" alt="Lighthouse Legal Services, PLLC" style="height: 46px; width: auto; display: block;" />
+      <a href="https://lighthouse-legal-sepia.vercel.app/" class="lls-logo-lockup" aria-label="Barrett Thomas Lighthouse Legal Services, PLLC">
+        <span class="lls-logo-top">Barrett Thomas</span>
+        <span class="lls-logo-line" aria-hidden="true"></span>
+        <span class="lls-logo-bottom">Lighthouse Legal Services, PLLC</span>
       </a>
 
       <button class="lls-mobile-toggle" type="button" aria-expanded="false" aria-controls="lls-main-nav" onclick="const n=document.getElementById('lls-main-nav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'));">
@@ -772,10 +834,16 @@
           </div>
         </div>
         <div class="lls-nav-item">
+          <a href="https://llslaw.com/locations/" class="lls-nav-link">Locations</a>
+        </div>
+        <div class="lls-nav-item">
           <a href="https://llslaw.com/barrett-thomas/" class="lls-nav-link">About</a>
         </div>
         <div class="lls-nav-item">
           <a href="https://llslaw.com/contact/" class="lls-nav-link">Contact</a>
+        </div>
+        <div class="lls-nav-item">
+          <a href="https://llslaw.com/make-a-payment/" class="lls-nav-link">Make a Payment</a>
         </div>
       </nav>
 
@@ -817,7 +885,6 @@
           <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/Award-2.jpg.webp" alt="Super Lawyers" class="lls-badge-img" />
           <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/TX-Bar.png" alt="State Bar of Texas" class="lls-badge-img" />
           <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2025/03/TXBF-Sustaining-Life-Fellow-Badge-300px-modified11.png.webp" alt="Texas Bar Foundation Sustaining Life Fellow" class="lls-badge-img" />
-          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/top-100-attorneys.png.webp" alt="Top 100 Attorneys" class="lls-badge-img" />
           <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/martindale-hubbell.png" alt="Martindale-Hubbell" class="lls-badge-img" />
         </div>
       </div>
@@ -825,20 +892,25 @@
 
     <!-- 2. WHAT IS FAITH-BASED MEDIATION? -->
     <section class="lls-section">
-      <div class="lls-container">
-        <h2>What Is Faith-Based Mediation?</h2>
-        <p>
-          Faith-based mediation with Barrett Thomas at Lighthouse Legal Services, PLLC is a private process in which certified Texas mediator Barrett Thomas, acting as a neutral, helps both spouses or parents reach their own agreement on divorce or family issues. Christian values of peace, respect, and putting children first shape how every step is handled.
-        </p>
-        <p>
-          For many Christian couples, mediation also reflects the apostle Paul's counsel in 1 Corinthians 6:1–3 to settle disputes through counsel with fellow Christians rather than in secular court.
-        </p>
-        <p>
-          In practical terms, family mediation puts the parties and parents in the judge's seat. Instead of a stranger deciding your family's future after a few hours of testimony, you and the other party decide together, with an experienced family law mediator keeping the conversation productive and fair.
-        </p>
-        <p>
-          When you reach agreement, Barrett puts it in writing as a Mediated Settlement Agreement (MSA). The MSA becomes a binding court order with full legal force once the Court accepts it.
-        </p>
+      <div class="lls-container lls-split-photo">
+        <div>
+          <h2>What Is Faith-Based Mediation?</h2>
+          <p>
+            Faith-based mediation with Barrett Thomas at Lighthouse Legal Services, PLLC is a private process in which certified Texas mediator Barrett Thomas, acting as a neutral, helps both spouses or parents reach their own agreement on divorce or family issues. Christian values of peace, respect, and putting children first shape how every step is handled.
+          </p>
+          <p>
+            For many Christian couples, mediation also reflects the apostle Paul's counsel in 1 Corinthians 6:1–3 to settle disputes through counsel with fellow Christians rather than in secular court.
+          </p>
+          <p>
+            In practical terms, family mediation puts the parties and parents in the judge's seat. Instead of a stranger deciding your family's future after a few hours of testimony, you and the other party decide together, with an experienced family law mediator keeping the conversation productive and fair.
+          </p>
+          <p>
+            When you reach agreement, Barrett puts it in writing as a Mediated Settlement Agreement (MSA). The MSA becomes a binding court order with full legal force once the Court accepts it.
+          </p>
+        </div>
+        <div>
+          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/women-meeting-together.jpg.webp" alt="Calm, supportive family mediation conversation" class="lls-feature-img" />
+        </div>
       </div>
     </section>
 
@@ -918,6 +990,50 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <!-- Mobile Stacked Comparison Cards (no horizontal scroll) -->
+        <div class="lls-compare-cards" aria-label="Mediation vs Traditional Litigation Comparison">
+          <div class="lls-compare-card">
+            <h3>Approach</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>Adversarial, each side fighting to win</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Cooperative and solution-focused with a focus on developing skills for co-parenting.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Role of Faith</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>None</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Values of fairness, honesty, forgiveness, and peacemaking guide each session.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Pricing</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>Large retainers with significant hourly billing, court costs, and witness fees.</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Predictable, session-based pricing with no surprise bills</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Timeline</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>Often 6 months to 2 years.</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Most cases settle in 9 to 18 weeks.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Child Involvement</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>Children may be asked to speak with the Judge, face evaluations, or have their teachers, therapists, physicians and more be brought into the dispute.</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Children stay out of the courtroom, as do those committed to their health, safety, and education.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Who Decides</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>A judge who doesn't know your family</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>You and the other parent.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Relationships</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>Often damaged beyond repair</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Co-parenting skills are cultivated and reinforced to remain effective for years to come.</div>
+          </div>
+          <div class="lls-compare-card">
+            <h3>Typical Cost</h3>
+            <div class="lls-compare-row"><strong>Traditional Litigation</strong>In Barrett's experience, it can reach hundreds of thousands of dollars</div>
+            <div class="lls-compare-row"><strong>Mediation at Barrett Thomas &amp; Lighthouse Legal Services, PLLC</strong>Typically thousands less than litigation</div>
+          </div>
         </div>
 
         <p>
@@ -1088,19 +1204,24 @@
 
     <!-- 12. IS IT RIGHT FOR YOUR FAMILY? -->
     <section class="lls-section">
-      <div class="lls-container">
-        <h2>Is Faith-Based Mediation Right for Your Family?</h2>
-        <p>
-          Mediation with Barrett fits best when you want to resolve this at the table, in a way that reflects your values, rather than in a courtroom, and when both parties are willing to talk, want to protect their children, and value privacy and control. It is always voluntary and may not suit anyone who feels unsafe with the other party.
-        </p>
-        <p>
-          It is common for the other party to feel unsure at first. Many skeptical spouses agree once they see how much time, money, and conflict it can save.
-        </p>
-        <div class="lls-safety-box">
-          <h3>Your Safety Comes First</h3>
-          <p style="margin: 0;">
-            No one will be pressured to reconcile or to stay in an unsafe situation. If family violence is a concern, please tell Barrett before mediation begins. If you or your children are in immediate danger, call <strong>911</strong>. To report abuse or neglect, call the Texas Abuse Hotline at <strong><a href="tel:18002525400" style="color: #8c1d18;">1-800-252-5400</a></strong>.
+      <div class="lls-container lls-split-photo">
+        <div>
+          <h2>Is Faith-Based Mediation Right for Your Family?</h2>
+          <p>
+            Mediation with Barrett fits best when you want to resolve this at the table, in a way that reflects your values, rather than in a courtroom, and when both parties are willing to talk, want to protect their children, and value privacy and control. It is always voluntary and may not suit anyone who feels unsafe with the other party.
           </p>
+          <p>
+            It is common for the other party to feel unsure at first. Many skeptical spouses agree once they see how much time, money, and conflict it can save.
+          </p>
+          <div class="lls-safety-box">
+            <h3>Your Safety Comes First</h3>
+            <p style="margin: 0;">
+              No one will be pressured to reconcile or to stay in an unsafe situation. If family violence is a concern, please tell Barrett before mediation begins. If you or your children are in immediate danger, call <strong>911</strong>. To report abuse or neglect, call the Texas Abuse Hotline at <strong><a href="tel:18002525400" style="color: #8c1d18;">1-800-252-5400</a></strong>.
+            </p>
+          </div>
+        </div>
+        <div>
+          <img src="https://lighthouse-legal-sepia.vercel.app/wp-content/uploads/2024/01/law-firm-client-meeting.jpg.webp" alt="Family mediation consultation at Lighthouse Legal Services" class="lls-feature-img" />
         </div>
       </div>
     </section>
@@ -1160,8 +1281,10 @@
     <div class="lls-container">
       <div class="lls-footer-grid">
         <div>
-          <a href="https://lighthouse-legal-sepia.vercel.app/" class="lls-logo-lockup" style="margin-bottom: 14px; background: #ffffff; padding: 8px 12px; border-radius: 6px;">
-            <img src="/assets/lighthouse-logo.png" alt="Lighthouse Legal Services, PLLC" style="height: 42px; width: auto; display: block;" />
+          <a href="https://lighthouse-legal-sepia.vercel.app/" class="lls-logo-lockup" style="margin-bottom: 14px;" aria-label="Barrett Thomas Lighthouse Legal Services, PLLC">
+            <span class="lls-logo-top">Barrett Thomas</span>
+            <span class="lls-logo-line" aria-hidden="true"></span>
+            <span class="lls-logo-bottom">Lighthouse Legal Services, PLLC</span>
           </a>
           <p style="margin: 8px 0 0;">510 Austin Ave., Ste. 25623<br />Waco, TX 76701</p>
           <p style="margin: 8px 0 0;"><a href="tel:8662196119">(866) 219-6119</a></p>
